@@ -687,8 +687,12 @@ module ConvenientService
             #   NOTE: Both `regular_result` and `result` do NOT have arguments in the real-world scenarios.
             #   IMPORTANT: But in case `result` starts to accept arguments, `regular_result` MUST mimic that behavior automatically. That is why argument forwarding is used here.
             #
-            def regular_result(...)
-              result_without_middlewares(...)
+            # def regular_result(...)
+            #   result_without_middlewares(...)
+            # end
+            #s
+            def regular_result(*args, **kwargs, &block)
+              result_without_middlewares(*args, **kwargs, &block)
             end
 
             ##

@@ -104,7 +104,11 @@ module ConvenientService
               # @internal
               #   TODO: Direct specs when a `Builder` is passed as argument.
               #
-              alias_method :remove, :delete
+              # alias_method :remove, :delete
+
+              def remove(index)
+                delete(index)
+              end
 
               ##
               # @return [ConvenientService::Support::Middleware::StackBuilder::Entities::Builders::RubyMiddleware]
@@ -112,7 +116,11 @@ module ConvenientService
               # @internal
               #   TODO: Direct specs when a `Builder` is passed as argument.
               #
-              alias_method :append, :use
+              # alias_method :append, :use
+
+              def append(middleware, *args, &block)
+                use(middleware, *args, &block)
+              end
 
               ##
               # @param other [ConvenientService::Support::Middleware::StackBuilder, Object]

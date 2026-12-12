@@ -117,8 +117,12 @@ module ConvenientService
             ##
             # @return [ConvenientService::Support::Cache::Entities::Key]
             #
-            def keygen(...)
-              self.class.keygen(...)
+            # def keygen(...)
+            #   self.class.keygen(...)
+            # end
+
+            def keygen(*args, **kwargs, &block)
+              self.class.keygen(*args, **kwargs, &block)
             end
 
             ##

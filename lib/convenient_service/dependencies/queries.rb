@@ -526,7 +526,7 @@ module ConvenientService
         # - https://ruby-doc.org/stdlib-2.7.0/libdoc/date/rdoc/DateTime.html
         # - https://github.com/ruby/date
         #
-        require "date"
+        # require "date"
 
         ##
         # - https://ruby-doc.org/stdlib-2.7.0/libdoc/json/rdoc/JSON.html

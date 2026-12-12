@@ -24,8 +24,12 @@ module ConvenientService
             ##
             # @return [Object] Can be any type.
             #
-            def new(...)
-              new_without_commit_config(...)
+            # def new(...)
+            #   new_without_commit_config(...)
+            # end
+
+            def new(*args, **kwargs, &block)
+              new_without_commit_config(*args, **kwargs, &block)
             end
           end
         end

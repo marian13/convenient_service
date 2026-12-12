@@ -134,14 +134,14 @@ module ConvenientService
                         ##
                         # @return [Struct]
                         #
-                        def struct
-                          @struct ||= ::Struct.new(*__value__.keys, keyword_init: true).new(__value__)
-                        end
+                        # def struct
+                        #   @struct ||= ::Struct.new(*__value__.keys, keyword_init: true).new(__value__)
+                        # end
 
                         ##
                         # @return [Struct]
                         #
-                        alias_method :__struct__, :struct
+                        # alias_method :__struct__, :struct
 
                         ##
                         # @param key [String, Symbol]

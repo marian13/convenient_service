@@ -18,7 +18,7 @@ module ConvenientService
       include Support::Concern
 
       included do
-        extend ::Forwardable
+        # extend ::Forwardable
 
         extend ClassMethodsForForwardable
       end
@@ -29,18 +29,24 @@ module ConvenientService
       #   Since `Forwardable` has it own `delegate` - a different name is used.
       #
       module ClassMethodsForForwardable
-        def delegate(*methods, to:)
-          ##
-          # NOTE: The following condition will NOT ever change. That is why it is inlined.
-          #
-          receiver =
-            if to == :class
-              :"self.class"
-            else
-              to
-            end
+        # def delegate(*methods, to:)
+        #   ##
+        #   # NOTE: The following condition will NOT ever change. That is why it is inlined.
+        #   #
+        #   receiver =
+        #     if to == :class
+        #       :"self.class"
+        #     else
+        #       to
+        #     end
+        #
+        #   def_delegators receiver, *methods
+        # end
 
-          def_delegators receiver, *methods
+        def delegate(method, to:)
+          define_method(method) do |*args, **kwargs, &block|
+            send(to).public_send(method, *args, **kwargs, &block)
+          end
         end
       end
     end
