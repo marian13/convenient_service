@@ -261,7 +261,7 @@ RSpec.describe ConvenientService::Support::Middleware::StackBuilder::Entities::B
 
     describe "#delete" do
       context "when stack does NOT have middleware" do
-        let(:exception_message) { "no implicit conversion from nil to integer" }
+        let(:exception_message) { /\Ano implicit conversion (from|of) nil (to|into) [Ii]nteger\z/ }
 
         before do
           stack_builder.clear
@@ -314,7 +314,7 @@ RSpec.describe ConvenientService::Support::Middleware::StackBuilder::Entities::B
           stack_builder.clear
         end
 
-        let(:exception_message) { "no implicit conversion from nil to integer" }
+        let(:exception_message) { /\Ano implicit conversion (from|of) nil (to|into) [Ii]nteger\z/ }
 
         it "raises `TypeError`" do
           expect { stack_builder.delete(middleware) }
