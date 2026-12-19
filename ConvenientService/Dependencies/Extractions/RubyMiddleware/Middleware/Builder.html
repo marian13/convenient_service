@@ -6,7 +6,7 @@
 <title>
   Class: ConvenientService::Dependencies::Extractions::RubyMiddleware::Middleware::Builder
   
-    &mdash; Documentation by YARD 0.9.45
+    &mdash; Documentation by YARD 0.9.47
   
 </title>
 
@@ -105,7 +105,7 @@
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
     <p>This provides a DSL for building up a stack of middlewares.</p>
-<p>This code is based heavily off of <code>Rack::Builder</code> and<br />
+<p>This code is based heavily off of <code>Rack::Builder</code> and
 <code>ActionDispatch::MiddlewareStack</code> in Rack and Rails, respectively.</p>
 <h1>Usage</h1>
 <p>Building a middleware stack is very easy:</p>
@@ -462,7 +462,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Initializes the builder. An optional block can be passed which<br />
+    <p>Initializes the builder. An optional block can be passed which
 will either yield the builder or be evaluated in the context of the instance.</p>
 <p>Example:</p>
 <pre class="code ruby"><code class="ruby"><span class='const'><span class='object_link'><a href="" title="ConvenientService::Dependencies::Extractions::RubyMiddleware::Middleware::Builder (class)">Builder</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_b'>b</span><span class='op'>|</span>
@@ -515,7 +515,7 @@ will either yield the builder or be evaluated in the context of the instance.</p
             
           </span>
           
-            &mdash; <div class='inline'><p>The class to wrap the middleware stack<br />
+            &mdash; <div class='inline'><p>The class to wrap the middleware stack
 in which knows how to run them.</p>
 </div>
           
@@ -535,7 +535,7 @@ in which knows how to run them.</p>
       
       
         
-        <div class='inline'><p>[] Evaluated in this instance which allows you to use methods<br />
+        <div class='inline'><p>[] Evaluated in this instance which allows you to use methods
 like <span class='object_link'><a href="#use-instance_method" title="ConvenientService::Dependencies::Extractions::RubyMiddleware::Middleware::Builder#use (method)">#use</a></span> and such.</p>
 </div>
       
@@ -684,8 +684,8 @@ like <span class='object_link'><a href="#use-instance_method" title="ConvenientS
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Returns a mergeable version of the builder. If <code>use</code> is called with<br />
-the return value of this method, then the stack will merge, instead<br />
+    <p>Returns a mergeable version of the builder. If <code>use</code> is called with
+the return value of this method, then the stack will merge, instead
 of being treated as a separate single middleware.</p>
 
 
@@ -1066,8 +1066,8 @@ of being treated as a separate single middleware.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Adds a middleware class to the middleware stack. Any additional<br />
-args and a block, if given, are saved and passed to the initializer<br />
+    <p>Adds a middleware class to the middleware stack. Any additional
+args and a block, if given, are saved and passed to the initializer
 of the middleware.</p>
 
 
@@ -1135,9 +1135,9 @@ of the middleware.</p>
 </div>
 
       <div id="footer">
-  Generated on Thu Nov 12 20:30:41 2026 by
+  Generated on Sat Dec 19 18:30:48 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.45 (ruby-4.0.9).
+  0.9.47 (ruby-4.0.10).
 </div>
 
     </div>

@@ -6,7 +6,7 @@
 <title>
   Class: ConvenientService::Dependencies::Extractions::ActiveSupportBacktraceCleaner::BacktraceCleaner
   
-    &mdash; Documentation by YARD 0.9.45
+    &mdash; Documentation by YARD 0.9.47
   
 </title>
 
@@ -105,28 +105,28 @@
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
     <p>= Backtrace Cleaner</p>
-<p>Backtraces often include many lines that are not relevant for the context<br />
-under review. This makes it hard to find the signal amongst the backtrace<br />
-noise, and adds debugging time. With a BacktraceCleaner, filters and<br />
-silencers are used to remove the noisy lines, so that only the most relevant<br />
+<p>Backtraces often include many lines that are not relevant for the context
+under review. This makes it hard to find the signal amongst the backtrace
+noise, and adds debugging time. With a BacktraceCleaner, filters and
+silencers are used to remove the noisy lines, so that only the most relevant
 lines remain.</p>
-<p>Filters are used to modify lines of data, while silencers are used to remove<br />
-lines entirely. The typical filter use case is to remove lengthy path<br />
-information from the start of each line, and view file paths relevant to the<br />
-app directory instead of the file system root. The typical silencer use case<br />
-is to exclude the output of a noisy library from the backtrace, so that you<br />
+<p>Filters are used to modify lines of data, while silencers are used to remove
+lines entirely. The typical filter use case is to remove lengthy path
+information from the start of each line, and view file paths relevant to the
+app directory instead of the file system root. The typical silencer use case
+is to exclude the output of a noisy library from the backtrace, so that you
 can focus on the rest.</p>
-<p>bc = ActiveSupport::BacktraceCleaner.new<br />
-root = Rails.root} + &quot;/&quot;<br />
-bc.add_filter   { |line| line.delete_prefix(root) } # strip the Rails.root prefix<br />
-bc.add_silencer { |line| /puma|rubygems/.match?(line) } # skip any lines from puma or rubygems<br />
+<p>bc = ActiveSupport::BacktraceCleaner.new
+root = Rails.root} + &quot;/&quot;
+bc.add_filter   { |line| line.delete_prefix(root) } # strip the Rails.root prefix
+bc.add_silencer { |line| /puma|rubygems/.match?(line) } # skip any lines from puma or rubygems
 bc.clean(exception.backtrace) # perform the cleanup</p>
-<p>To reconfigure an existing BacktraceCleaner (like the default one in \Rails)<br />
-and show as much data as possible, you can always call<br />
-BacktraceCleaner#remove_silencers!, which will restore the<br />
-backtrace to a pristine state. If you need to reconfigure an existing<br />
-BacktraceCleaner so that it does not filter or modify the paths of any lines<br />
-of the backtrace, you can call BacktraceCleaner#remove_filters!<br />
+<p>To reconfigure an existing BacktraceCleaner (like the default one in \Rails)
+and show as much data as possible, you can always call
+BacktraceCleaner#remove_silencers!, which will restore the
+backtrace to a pristine state. If you need to reconfigure an existing
+BacktraceCleaner so that it does not filter or modify the paths of any lines
+of the backtrace, you can call BacktraceCleaner#remove_filters!
 These two methods will give you a completely untouched backtrace.</p>
 <p>Inspired by the Quiet Backtrace gem by thoughtbot.</p>
 
@@ -393,10 +393,10 @@ These two methods will give you a completely untouched backtrace.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Adds a filter from the block provided. Each line in the backtrace will be<br />
+    <p>Adds a filter from the block provided. Each line in the backtrace will be
 mapped against this filter.</p>
 <h1>Will turn &quot;/my/rails/root/app/models/person.rb&quot; into &quot;app/models/person.rb&quot;</h1>
-<p>root = Rails.root} + &quot;/&quot;<br />
+<p>root = Rails.root} + &quot;/&quot;
 backtrace_cleaner.add_filter { |line| line.delete_prefix(root) }</p>
 
 
@@ -437,7 +437,7 @@ backtrace_cleaner.add_filter { |line| line.delete_prefix(root) }</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Adds a silencer from the block provided. If the silencer returns +true+<br />
+    <p>Adds a silencer from the block provided. If the silencer returns +true+
 for a given line, it will be excluded from the clean backtrace.</p>
 <h1>Will reject all lines that include the word &quot;puma&quot;, like &quot;/gems/puma/server.rb&quot; or &quot;/app/my_puma_server/rb&quot;</h1>
 <p>backtrace_cleaner.add_silencer { |line| /puma/.match?(line) }</p>
@@ -484,7 +484,7 @@ for a given line, it will be excluded from the clean backtrace.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Returns the backtrace after all filters and silencers have been run<br />
+    <p>Returns the backtrace after all filters and silencers have been run
 against it. Filters run first, then silencers.</p>
 
 
@@ -543,7 +543,7 @@ against it. Filters run first, then silencers.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Returns the frame with all filters applied.<br />
+    <p>Returns the frame with all filters applied.
 returns +nil+ if the frame was silenced.</p>
 
 
@@ -608,8 +608,8 @@ returns +nil+ if the frame was silenced.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Removes all filters, but leaves in the silencers. Useful if you suddenly<br />
-need to see entire filepaths in the backtrace that you had already<br />
+    <p>Removes all filters, but leaves in the silencers. Useful if you suddenly
+need to see entire filepaths in the backtrace that you had already
 filtered out.</p>
 
 
@@ -650,8 +650,8 @@ filtered out.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Removes all silencers, but leaves in the filters. Useful if your<br />
-context of debugging suddenly expands as you suspect a bug in one of<br />
+    <p>Removes all silencers, but leaves in the filters. Useful if your
+context of debugging suddenly expands as you suspect a bug in one of
 the libraries you use.</p>
 
 
@@ -686,9 +686,9 @@ the libraries you use.</p>
 </div>
 
       <div id="footer">
-  Generated on Thu Nov 12 20:30:43 2026 by
+  Generated on Sat Dec 19 18:30:51 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.45 (ruby-4.0.9).
+  0.9.47 (ruby-4.0.10).
 </div>
 
     </div>
