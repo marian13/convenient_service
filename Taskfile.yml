@@ -174,6 +174,7 @@ tasks:
   #   task docker:bash RUBY_ENGINE=jruby RUBY_ENGINE_VERSION=10.1
   #   task docker:bash RUBY_ENGINE=truffleruby RUBY_ENGINE_VERSION=22.3
   #   task docker:bash RUBY_ENGINE=truffleruby RUBY_ENGINE_VERSION=24.0
+  #   task docker:bash RUBY_ENGINE=truffleruby RUBY_ENGINE_VERSION=40.0
   #
   # NOTE: JRuby 9.4 aims CRuby 3.1 compatibility.
   # - https://www.jruby.org/download
@@ -191,6 +192,9 @@ tasks:
   #
   # NOTE: TruffleRuby 24.0 aims CRuby 3.3 compatibility.
   # - https://github.com/oracle/truffleruby/releases/tag/graal-24.0.0
+  #
+  # NOTE: TruffleRuby 40.0 aims CRuby 4.0 compatibility.
+  # - https://github.com/truffleruby/truffleruby/releases/tag/graal-40.0.0
   #
   # NOTE: Naming `RUBY_ENGINE` is inspired by `ruby_engine` gem.
   # - https://github.com/janlelis/ruby_engine
@@ -219,6 +223,7 @@ tasks:
   #   RUBY_ENGINE=jruby RUBY_ENGINE_VERSION=10.1 task docker:build
   #   RUBY_ENGINE=truffleruby RUBY_ENGINE_VERSION=22.3 task docker:build
   #   RUBY_ENGINE=truffleruby RUBY_ENGINE_VERSION=24.0 task docker:build
+  #   RUBY_ENGINE=truffleruby RUBY_ENGINE_VERSION=40.0 task docker:build
   #
   # NOTE: JRuby 9.4 aims CRuby 3.1 compatibility.
   # - https://www.jruby.org/download
@@ -236,6 +241,9 @@ tasks:
   #
   # NOTE: TruffleRuby 24.0 aims CRuby 3.3 compatibility.
   # - https://github.com/oracle/truffleruby/releases/tag/graal-24.0.0
+  #
+  # NOTE: TruffleRuby 40.0 aims CRuby 4.0 compatibility.
+  # - https://github.com/truffleruby/truffleruby/releases/tag/graal-40.0.0
   #
   # NOTE: Naming `RUBY_ENGINE` is inspired by `ruby_engine` gem.
   # - https://github.com/janlelis/ruby_engine
@@ -316,6 +324,10 @@ tasks:
         vars:
           RUBY_ENGINE: truffleruby
           RUBY_ENGINE_VERSION: 24.0
+      - task: docker:build
+        vars:
+          RUBY_ENGINE: truffleruby
+          RUBY_ENGINE_VERSION: "40.0"
     preconditions:
       - *from-host-os
 
@@ -356,6 +368,7 @@ tasks:
   #   RUBY_ENGINE=jruby RUBY_ENGINE_VERSION=10.1 APPRAISAL=rails_8.1 FILE=tmp/success_service.rb task docker:run
   #   RUBY_ENGINE=truffleruby RUBY_ENGINE_VERSION=22.3 APPRAISAL=rails_8.1 FILE=tmp/success_service.rb task docker:run
   #   RUBY_ENGINE=truffleruby RUBY_ENGINE_VERSION=24.0 APPRAISAL=rails_8.1 FILE=tmp/success_service.rb task docker:run
+  #   RUBY_ENGINE=truffleruby RUBY_ENGINE_VERSION=40.0 APPRAISAL=rails_8.1 FILE=tmp/success_service.rb task docker:run
   #
   # NOTE: See more `APPRAISAL` and `FILE` exammples in `task run`.
   #

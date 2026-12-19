@@ -218,6 +218,22 @@ jobs:
               # - https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/sizing.html
               #
               JAVA_OPTS: "-Xmx4g -Xms1g"
+          ##
+          # NOTE: TruffleRuby 40.0 aims CRuby 4.0 compatibility.
+          # - https://github.com/truffleruby/truffleruby/releases/tag/graal-40.0.0
+          #
+          - gemfile: Gemfile
+            ruby: "truffleruby-40.0"
+            experimental: true
+            env:
+              ##
+              # NOTE: `-Xmx4g` means max heap of 4 GB.
+              # - https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/sizing.html
+              #
+              # NOTE: `-Xms1g` means startup heap of 1 GB.
+              # - https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/sizing.html
+              #
+              JAVA_OPTS: "-Xmx4g -Xms1g"
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/${{ inputs.bundle_gemfile_dir || '.' }}/${{ matrix.gemfile }}
 
@@ -422,6 +438,21 @@ jobs:
         include:
           - gemfile: Gemfile
             ruby: "truffleruby-25.0"
+            env:
+              ##
+              # NOTE: `-Xmx4g` means max heap of 4 GB.
+              # - https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/sizing.html
+              #
+              # NOTE: `-Xms1g` means startup heap of 1 GB.
+              # - https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/sizing.html
+              #
+              JAVA_OPTS: "-Xmx4g -Xms1g"
+          ##
+          # NOTE: TruffleRuby 40.0 aims CRuby 4.0 compatibility.
+          # - https://github.com/truffleruby/truffleruby/releases/tag/graal-40.0.0
+          #
+          - gemfile: Gemfile
+            ruby: "truffleruby-40.0"
             env:
               ##
               # NOTE: `-Xmx4g` means max heap of 4 GB.
