@@ -55,7 +55,9 @@ module YARD
           # - http://github.com/gjtorikian/commonmarker?tab=readme-ov-file#extension-options
           # - https://github.com/gjtorikian/commonmarker/tree/v0.23.12?tab=readme-ov-file#parse-options
           #
-          Commonmarker.to_html(text, options: { extension: { header_ids: nil } }, plugins: {syntax_highlighter: nil})
+          # NOTE: `table`, `autolink`, `strikethrough`, `tasklist`, `shortcodes` were added to keep same YARD behaviour as with commonmarker 2.6.0.
+          #
+          Commonmarker.to_html(text, options: {extension: {header_ids: nil, table: true, autolink: true, strikethrough: true, tasklist: true, shortcodes: true}}, plugins: {syntax_highlighter: nil})
         else
           provider.new(text).to_html
         end

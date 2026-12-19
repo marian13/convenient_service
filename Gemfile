@@ -128,7 +128,7 @@ end
 # NOTE: `commonmarker` has C extensions, that is why it is NOT supported in JRuby.
 # - https://github.com/gjtorikian/commonmarker/tree/main/ext/commonmarker
 #
-gem "commonmarker", "~> 2.6.0", platform: :mri if RUBY_VERSION >= "4.0"
+gem "commonmarker", "~> 3.0.1", platform: :mri if RUBY_VERSION >= "4.0"
 
 ##
 # Used for debugging CRuby code.

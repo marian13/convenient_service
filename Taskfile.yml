@@ -168,6 +168,7 @@ tasks:
   #   task docker:bash RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=3.3
   #   task docker:bash RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=3.4
   #   task docker:bash RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=4.0
+  #   task docker:bash RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=4.1
   #   task docker:bash RUBY_ENGINE=jruby RUBY_ENGINE_VERSION=9.4
   #   task docker:bash RUBY_ENGINE=jruby RUBY_ENGINE_VERSION=10.0
   #   task docker:bash RUBY_ENGINE=jruby RUBY_ENGINE_VERSION=10.1
@@ -212,6 +213,7 @@ tasks:
   #   RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=3.3 task docker:build
   #   RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=3.4 task docker:build
   #   RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=4.0 task docker:build
+  #   RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=4.1 task docker:build
   #   RUBY_ENGINE=jruby RUBY_ENGINE_VERSION=9.4 task docker:build
   #   RUBY_ENGINE=jruby RUBY_ENGINE_VERSION=10.0 task docker:build
   #   RUBY_ENGINE=jruby RUBY_ENGINE_VERSION=10.1 task docker:build
@@ -296,6 +298,10 @@ tasks:
           RUBY_ENGINE_VERSION: 4.0
       - task: docker:build
         vars:
+          RUBY_ENGINE: ruby
+          RUBY_ENGINE_VERSION: 4.1
+      - task: docker:build
+        vars:
           RUBY_ENGINE: jruby
           RUBY_ENGINE_VERSION: 9.4
       - task: docker:build
@@ -344,6 +350,7 @@ tasks:
   #   RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=3.3 APPRAISAL=rails_8.1 FILE=tmp/success_service.rb task docker:run
   #   RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=3.4 APPRAISAL=rails_8.1 FILE=tmp/success_service.rb task docker:run
   #   RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=4.0 APPRAISAL=rails_8.1 FILE=tmp/success_service.rb task docker:run
+  #   RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=4.1 APPRAISAL=rails_8.1 FILE=tmp/success_service.rb task docker:run
   #   RUBY_ENGINE=jruby RUBY_ENGINE_VERSION=9.4 APPRAISAL=rails_8.1 FILE=tmp/success_service.rb task docker:run
   #   RUBY_ENGINE=jruby RUBY_ENGINE_VERSION=10.0 APPRAISAL=rails_8.1 FILE=tmp/success_service.rb task docker:run
   #   RUBY_ENGINE=jruby RUBY_ENGINE_VERSION=10.1 APPRAISAL=rails_8.1 FILE=tmp/success_service.rb task docker:run
@@ -363,7 +370,9 @@ tasks:
   ##
   # NOTE: Usage examples.
   #   RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=4.0 task docker:rspec -- spec/lib/convenient_service/logger_spec.rb
+  #   RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=4.1 task docker:rspec -- spec/lib/convenient_service/logger_spec.rb
   #   RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=4.0 APPRAISAL=rails_8.1 task docker:rspec -- spec/lib/convenient_service/logger_spec.rb
+  #   RUBY_ENGINE=ruby RUBY_ENGINE_VERSION=4.1 APPRAISAL=rails_8.1 task docker:rspec -- spec/lib/convenient_service/logger_spec.rb
   #
   docker:rspec:
     cmds:

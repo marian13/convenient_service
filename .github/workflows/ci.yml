@@ -170,6 +170,7 @@ jobs:
           - 3.3
           - 3.4
           - "4.0"
+          - "4.1.0-preview2"
           ##
           # NOTE: JRuby 9.4 aims CRuby 3.1 compatibility.
           # - https://www.jruby.org/download
@@ -385,6 +386,7 @@ jobs:
           - 3.3
           - 3.4
           - "4.0"
+          - "4.1.0-preview2"
           - "jruby-9.4"
           - "jruby-10.0"
           ##
